@@ -1,8 +1,8 @@
 from langchain_core.output_parsers import StrOutputParser
-from src.models.model import get_llm_model
+from src.models.model import get_llm_model, get_openai_validator
 from langchain_core.prompts import ChatPromptTemplate
 
-llm = get_llm_model()
+llm = get_openai_validator()
 
 system_prompt = """You are an assistant for question-answering tasks. 
 Use the following pieces of retrieved context to answer the question. 

@@ -13,7 +13,7 @@ import json, time, os, re, sys
 # --- Path setup ---
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(__file__)))))
 
-from src.models.model import get_llm_model
+from src.models.model import get_llm_model, get_openai_validator
 from data.ingestion import get_retriever  # ✅ import retriever
 
 LOG_PATH = os.environ.get("ROUTER_LOG", "logs/model_selection_log.txt")
@@ -26,7 +26,7 @@ class RouteQuery(BaseModel):
         description="Choose 'vectorstore' for AI/LLM topics, otherwise 'websearch'.",
     )
 
-llm = get_llm_model()
+llm = get_openai_validator()
 structured_llm_router = llm.with_structured_output(RouteQuery)
 
 system = """You are an expert router deciding whether a question should be answered
@@ -97,7 +97,7 @@ def run(state: Dict[str, Any]) -> Dict[str, Any]:
     if route["selected_source"] == "vector":
         try:
             retriever = get_retriever()
-            raw_docs = retriever.invoke(question)
+            raw_docs = retriever.invoke(question) # which method does it use for retrieval
             print(f"[router] --- Retrieved {len(raw_docs)} docs from vectorstore ---")
 
             # Filter duplicates and very short content

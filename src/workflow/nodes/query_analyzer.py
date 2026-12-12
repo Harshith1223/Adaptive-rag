@@ -19,7 +19,7 @@ import time, json, os
 from typing import Dict
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
-from src.models.model import get_llm_model
+from src.models.model import get_llm_model, get_openai_validator
 
 LOG_PATH = os.environ.get("ANALYZER_LOG", "logs/feedback_log.txt")
 
@@ -37,7 +37,7 @@ def _analyze_with_llm(question: str) -> Dict[str, str]:
     Returns structured decision.
     """
     try:
-        llm = get_llm_model()
+        llm = get_openai_validator()
 
         prompt_text = (
             "You are a Query Analysis Agent.\n"

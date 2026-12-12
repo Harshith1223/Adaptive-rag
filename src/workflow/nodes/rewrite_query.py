@@ -18,7 +18,7 @@ import time, json, os, re
 from typing import Dict
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
-from src.models.model import get_llm_model  # Gemini 2.5 Flash model
+from src.models.model import get_llm_model, get_openai_validator  # Gemini 2.5 Flash model
 
 LOG_PATH = os.environ.get("REWRITE_LOG", "logs/model_selection_log.txt")
 
@@ -67,7 +67,7 @@ def _rewrite_with_gemini(query: str) -> str:
     Returns the rewritten text only.
     """
     try:
-        llm = get_llm_model()
+        llm = get_openai_validator()
 
         prompt_text = (
             "You are a Query Rewriter Agent.\n"

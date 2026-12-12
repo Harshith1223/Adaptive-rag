@@ -57,7 +57,7 @@ async def run_gemini_branch(question: str, thread_id: str) -> Dict[str, Any]:
 
 # --- Gemini Generation (RAG-based) ---
 async def generate_with_gemini(question: str, documents, messages):
-    gemini_llm = get_llm_model()
+    gemini_llm = get_openai_validator()
     system_prompt = """You are an expert assistant. 
                     Use the retrieved context to answer the question clearly and concisely. 
                     If you don't know, say so. Use at most three sentences.

@@ -8,7 +8,7 @@ Uses Gemini 4.0 (or 2.5 Flash) via structured output with a binary True/False re
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from pydantic import BaseModel, Field
-from src.models.model import get_llm_model
+from src.models.model import get_llm_model, get_openai_validator
 
 
 # ✅ Define structured output model
@@ -19,7 +19,7 @@ class GradeHallucinations(BaseModel):
 
 # ✅ Build the hallucination grader chain
 def build_hallucination_grader():
-    llm = get_llm_model()
+    llm = get_openai_validator()
 
     # Use structured output model
     structured_llm_grader = llm.with_structured_output(GradeHallucinations)

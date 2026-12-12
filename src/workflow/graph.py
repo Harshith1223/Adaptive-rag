@@ -97,14 +97,6 @@ def is_greeting(query: str) -> bool:
 # 🧩 Grading & Evaluation Function
 # ---------------------------------------------------------------------------- #
 
-@lru_cache()
-def get_summarizer():
-    try:
-        return pipeline("summarization", model="facebook/bart-large-cnn")
-    except Exception as e:
-        print(f"[metric] ⚠️ Summarizer load failed: {e}")
-        return None
-
 def grade_generation_grounded_in_documents_and_question(state):
     """Evaluates RAG answer using retrieval + generation focused metrics (with capped retries)."""
     print("---CHECK RAG PERFORMANCE (Retrieval + Generation metrics)---")

@@ -18,7 +18,7 @@ import json, time, os, re, sys
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(__file__)))))
 
-from src.models.model import get_llm_model
+from src.models.model import get_llm_model, get_openai_validator
 
 LOG_PATH = os.environ.get("ROUTER_LOG", "logs/model_selection_log.txt")
 
@@ -30,7 +30,7 @@ class RouteQuery(BaseModel):
         description="Choose 'vectorstore' for AI/LLM topics, otherwise 'websearch'.",
     )
 
-llm = get_llm_model()
+llm = get_openai_validator()
 structured_llm_router = llm.with_structured_output(RouteQuery)
 
 system = """You are an expert router deciding whether a question should be answered

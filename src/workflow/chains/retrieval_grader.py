@@ -4,14 +4,14 @@ from pydantic import BaseModel, Field
 import sys
 import os
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(__file__)))))
-from src.models.model import get_llm_model
+from src.models.model import get_llm_model, get_openai_validator
 
 class GradeDocuments(BaseModel):
     """Binary score for relevance check on retrieved documents."""
 
     binary_score: str = Field(description="Documents are relevant to the question, 'yes' or 'no'")
 
-llm = get_llm_model()
+llm = get_openai_validator()
 
 structured_llm_grader = llm.with_structured_output(GradeDocuments)
 
