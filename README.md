@@ -15,7 +15,7 @@ This project is designed to be **transparent, self-evaluating, and extensible**,
   - Iterative retry with confidence thresholds
 
 - 🔀 **Multi-LLM Parallel Generation**
-  - Gemini-based RAG generation
+  - RAG branch, originally Gemini (see the note below)
   - OpenAI-based parallel generation
   - Perplexity LLM used as an independent judge
 
@@ -80,7 +80,8 @@ Perplexity Judge
 ↓  
 Final Answer + Logs
 
-```yaml
+```
+
 ---
 
 ## 🧠 What Makes This “Agentic”?
@@ -107,19 +108,14 @@ This is **not just RAG**, but an **autonomous reasoning pipeline**.
 | `confidence` | Weighted score combining all metrics |
 
 ### Confidence Formula
+
+```
+confidence = 0.4 × answer_relevance
+           + 0.3 × factual_consistency
+           + 0.2 × context_relevance
+           + 0.1 × context_precision
 ```
 
-confidence =  
-0.4 × answer\_relevance
-
--   0.3 × factual\_consistency
-    
--   0.2 × context\_relevance
-    
--   0.1 × context\_precision
-    
-
-```yaml
 ---
 
 ## 🧪 Logged Output Example
@@ -143,26 +139,32 @@ confidence =
 
 ---
 
+> **Note:** The branch labelled "Gemini" in the code and logs currently runs on the OpenAI model, so both answers come from OpenAI.
+
+---
+
+## 🚀 Getting Started
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+Create a `.env` file with `OPENAI_API_KEY`, `GOOGLE_API_KEY`, `PERPLEXITY_API_KEY` and `TAVILY_API_KEY`. The vector database is built on first run.
+
+---
+
 ## 🧰 Tech Stack
 
--   **Python 3.10+**
-    
--   **LangGraph** – agentic workflow orchestration
-    
--   **LangChain** – prompts, chains, evaluators
-    
--   **SentenceTransformers / HuggingFace** – embeddings
-    
--   **Gemini** – primary RAG generator
-    
--   **OpenAI (GPT-4o-mini)** – parallel generation
-    
--   **Perplexity LLM** – judge / evaluator
-    
--   **NLTK / BERTScore** – evaluation utilities
-    
--   **Streamlit / API layer** – UI (optional)
-    
+- **Python 3.10+**
+- **LangGraph** – agentic workflow orchestration
+- **LangChain** – prompts, chains, evaluators
+- **SentenceTransformers / HuggingFace** – embeddings
+- **Gemini** – supported as a generator, currently replaced by OpenAI
+- **OpenAI (GPT-4o-mini)** – parallel generation
+- **Perplexity LLM** – judge / evaluator
+- **NLTK / BERTScore** – evaluation utilities
+- **Streamlit / API layer** – UI (optional)
 
 ---
 
@@ -190,50 +192,35 @@ logs/
 
 Most RAG systems:
 
--   Return answers without verification
-    
--   Hide failure modes
-    
--   Cannot explain *why* an answer was chosen
-    
+- Return answers without verification
+- Hide failure modes
+- Cannot explain *why* an answer was chosen
 
 This system:
 
--   **Evaluates itself**
-    
--   **Logs every decision**
-    
--   **Quantifies confidence**
-    
--   **Chooses answers rationally**
+- **Evaluates itself**
+- **Logs every decision**
+- **Quantifies confidence**
+- **Chooses answers rationally**
     
 
 It is suitable for:
 
--   Research
-    
--   Production experimentation
-    
--   Agentic AI learning
-    
--   Resume / portfolio demonstration
+- Research
+- Production experimentation
+- Agentic AI learning
     
 
 ---
 
 ## 🔮 Future Enhancements
 
--   Per-model confidence comparison (Gemini vs OpenAI)
-    
--   Tool-using agents
-    
--   Multi-hop retrieval
-    
--   Feedback-based learning
-    
--   Evaluation dashboards
-    
--   MCP / A2A agent communication
+- Per-model confidence comparison (Gemini vs OpenAI)
+- Tool-using agents
+- Multi-hop retrieval
+- Feedback-based learning
+- Evaluation dashboards
+- MCP / A2A agent communication
     
 
 ---
